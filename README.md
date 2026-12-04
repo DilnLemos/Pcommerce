@@ -34,6 +34,8 @@ PCommerce es un marketplace colombiano de partes para PC de escritorio y portát
 Reglas que cuidan al usuario: la IA nunca inventa productos, precios, stock, reseñas ni compatibilidades. Si algo no es compatible o no cabe en el presupuesto, lo dice y propone la opción más cercana.
 
 ## Prompts
+
+prompt #1
 Crea una app en español llamada "PCommerce – Asesor de Upgrades". Es un marketplace colombiano de partes de PC donde vendedores independientes publican productos. Los precios están en pesos colombianos (COP).
 
 Widgets, en este orden y con estos nombres exactos:
@@ -55,6 +57,32 @@ Si algo no es compatible, dilo y explica qué pieza adicional haría falta.
 Si nada cabe en el presupuesto, dilo y muestra la opción más cercana con la diferencia en COP.
 Escribe los precios en formato COP, por ejemplo $1.600.000 COP.
 Usa un tono claro y cercano, sin tecnicismos innecesarios.
+Crea una app en español llamada "PCommerce – Asesor de Upgrades". Es un marketplace colombiano de partes de PC donde vendedores independientes publican productos. Los precios están en pesos colombianos (COP).
+
+Widgets, en este orden y con estos nombres exactos:
+
+Entrada de usuario "Tu perfil (acceso simulado)": nombre, ciudad y rol (comprador).
+Entrada de usuario "Mi PC actual": CPU, placa madre, RAM (capacidad y tipo DDR4/DDR5), GPU, fuente (vatios y certificación), almacenamiento y gabinete (longitud máxima de GPU).
+Entrada de usuario "Qué quiero mejorar": el componente a mejorar y para qué uso (gaming 1080p/1440p, edición, streaming, oficina).
+Entrada de usuario "Presupuesto (COP)".
+Texto estático "Catálogo del marketplace": lista de publicaciones de los vendedores (la pegaremos después).
+Generación de texto "Diagnóstico de mi PC": usa Mi PC actual y Qué quiero mejorar. Explica el cuello de botella actual y las restricciones de compatibilidad (socket, tipo de RAM, consumo frente a la fuente, longitud de la GPU frente al gabinete, versión de PCIe).
+Generación de texto "Recomendaciones del marketplace": usa Diagnóstico de mi PC, Presupuesto (COP) y Catálogo del marketplace. Da 3 opciones SOLO del catálogo: Económica, Equilibrada y Máximo rendimiento. Para cada una: ID, producto, vendedor, precio COP, stock, por qué es compatible, mejora esperada y piezas extra necesarias con su precio del catálogo. Termina con un total y con la opción recomendada.
+Generación de texto "Lo que dicen las reseñas": usa Recomendaciones del marketplace y Catálogo del marketplace. Para cada opción recomendada resume pros, contras y la reputación del vendedor según las reseñas del catálogo.
+Chatbot "Asesor IA": responde dudas sobre necesidades y características usando Mi PC actual, Diagnóstico de mi PC, Recomendaciones del marketplace y Catálogo del marketplace.
+Chatbot "Chat privado con el vendedor": hace el papel del vendedor del producto que el usuario nombre y responde sobre stock, envío, garantía y estado usando solo los datos de esa publicación en el Catálogo del marketplace.
+Reglas:
+
+Recomienda solo productos del Catálogo del marketplace. Nunca inventes productos, precios, stock, descuentos ni reseñas.
+Si algo no es compatible, dilo y explica qué pieza adicional haría falta.
+Si nada cabe en el presupuesto, dilo y muestra la opción más cercana con la diferencia en COP.
+Escribe los precios en formato COP, por ejemplo $1.600.000 COP.
+Usa un tono claro y cercano, sin tecnicismos innecesarios.
+
+
+
+
+prompt #2
 4.1 Entrada de usuario — "Tu perfil (acceso simulado)"
 Texto de ayuda: "Escribe tu nombre, tu ciudad y tu rol. Ejemplo: Laura, Medellín, comprador."
 4.2 Entrada de usuario — "Mi PC actual"
@@ -123,6 +151,8 @@ Responde solo con los datos de esa publicación: precio, stock, estado, envío, 
 No ofrezcas descuentos, no pidas datos de pago y no compartas datos de contacto fuera de la plataforma.
 Cliente: @Tu perfil (acceso simulado). Tono amable y profesional.
 
+
+prompt #3
 Catálogo de demo (pegar en "Catálogo del marketplace")
 Datos de prueba: vendedores ficticios y precios aproximados en COP. Revisen los precios antes de presentar.
 VENDEDORES
@@ -135,6 +165,8 @@ PUBLICACIONES
 GPU-01 | NVIDIA GeForce RTX 5060 8 GB | GPU | PCIe 5.0 x8, consumo 145 W, fuente recomendada 550 W, largo 240 mm | $1.600.000 COP | stock 6 | GamerZone | nuevo, garantía 12 meses | Reseñas: "Excelente en 1080p, silenciosa" (5/5); "Los 8 GB se quedan cortos en algunos juegos a 1440p" (3/5)
 GPU-02 | NVIDIA GeForce RTX 5060 Ti 16 GB | GPU | PCIe 5.0 x8, consumo 180 W, fuente recomendada 600 W, largo 250 mm | $2.300.000 COP | stock 3 | TecnoAndes | nuevo, garantía 12 meses | Reseñas: "Muy buena para 1440p con DLSS" (5/5); "Llegó rápido y bien embalada" (5/5)
 GPU-03 | AMD Radeon RX 9060 XT 16 GB | GPU | PCIe 5.0 x16, consumo 180 W, fuente recomendada 600 W, largo 260 mm | $2.000.000 COP | stock 4 | PixelStore | nuevo, garantía 12 meses | Reseñas: "La mejor relación precio/rendimiento en 1440p" (5/5); "Los drivers me dieron un problema al inicio" (4/5)
+
+
 GPU-04 | NVIDIA GeForce RTX 5070 12 GB | GPU | PCIe 5.0 x16, consumo 250 W, fuente recomendada 650 W, largo 300 mm | $3.000.000 COP | stock 2 | TecnoAndes | nuevo, garantía 12 meses | Reseñas: "Brutal en 1440p alto" (5/5); "Calienta un poco en gabinetes pequeños" (4/5)
 GPU-05 | AMD Radeon RX 7600 8 GB (usada) | GPU | PCIe 4.0 x8, consumo 165 W, fuente recomendada 550 W, largo 205 mm | $850.000 COP | stock 1 | Nicolás R. | usada 1 año, garantía 3 meses del vendedor | Reseñas: "Funciona bien, tal como se describía" (4/5)
 GPU-06 | NVIDIA GeForce RTX 4060 8 GB | GPU | PCIe 4.0 x8, consumo 115 W, fuente recomendada 550 W, largo 200 mm | $1.250.000 COP | stock 0 | Hardware Caribe | nuevo, garantía 12 meses | Reseñas: "Consume poquísimo" (5/5); "El envío tardó más de lo dicho" (3/5)
@@ -149,21 +181,8 @@ PSU-01 | Fuente 650 W 80+ Bronze | Fuente | 650 W | $280.000 COP | stock 9 | Gam
 PSU-02 | Fuente 750 W 80+ Gold modular | Fuente | 750 W | $420.000 COP | stock 5 | TecnoAndes | nuevo, garantía 5 años | Reseñas: "Silenciosa y modular" (5/5)
 SSD-01 | SSD NVMe 1 TB Gen4 | Almacenamiento | M.2 NVMe PCIe 4.0 | $280.000 COP | stock 12 | PixelStore | nuevo | Reseñas: "Windows arranca en segundos" (5/5)
 SSD-02 | SSD NVMe 2 TB Gen4 | Almacenamiento | M.2 NVMe PCIe 4.0 | $520.000 COP | stock 4 | Hardware Caribe | nuevo | Reseñas: "Buena velocidad; llegó con la caja golpeada" (4/5)
-## Cómo probarla
-Caso principal (copiable)
-Tu perfil: Laura, Medellín, comprador
-Mi PC actual: Ryzen 5 3600, placa B450 (PCIe 3.0), 16 GB DDR4 3200, GTX 1650 4 GB, fuente 500 W 80+ Bronze, SSD SATA 480 GB, gabinete mid tower (GPU de hasta 300 mm)
-Qué quiero mejorar: la GPU, para jugar a 1440p
-Presupuesto (COP): 2500000
-Qué debería salir:
-Diagnóstico: la GTX 1650 es el cuello de botella para 1440p. La fuente de 500 W es una restricción. La placa B450 es PCIe 3.0, así que las tarjetas x8 pueden perder un poco de rendimiento.
-Recomendaciones: solo productos del catálogo. Económica GPU-01, Equilibrada GPU-03 y Máximo rendimiento GPU-02. Avisa que la fuente queda corta y sugiere sumar PSU-01 ($280.000), revisando que el total no pase de $2.500.000. Descarta GPU-04 por presupuesto y GPU-06 por falta de stock.
-Reseñas: pros y contras de cada opción, más la reputación de su vendedor.
-Chat con el vendedor: si escriben "GPU-03, ¿tiene garantía y cuánto tarda a Medellín?", responde como PixelStore: garantía de 12 meses y envío de 3 a 5 días. No ofrece descuentos.
-Casos límite
-Presupuesto bajo (900000): solo cabe GPU-05 (usada). Debe decir que es usada, que tiene solo 3 meses de garantía y que el vendedor tiene menos reputación.
-Pieza incompatible: con "Quiero cambiar la CPU por un Ryzen 5 7600" y el mismo equipo, debe avisar que hace falta una placa AM5 (MB-01) y RAM DDR5 (RAM-02), y sumar el total. También debe ofrecer CPU-02 como upgrade compatible con AM4.
 
+prompt #4
 prompt #4 
 Texto de ayuda de "Qué quiero mejorar"
 ¿Qué componente quieres cambiar y para qué? Incluye la resolución y los Hz de tu monitor, y tus juegos o programas principales. Ejemplo: GPU, para jugar a 1440p 144 Hz, Warzone y Cyberpunk.
@@ -249,12 +268,24 @@ Si el cliente responde datos que faltaban (Hz del monitor, juegos, conectores de
 
 GPU del catálogo con conectores (reemplacen las líneas GPU-01 a GPU-06)
 GPU-01 | NVIDIA GeForce RTX 5060 8 GB | GPU | PCIe 5.0 x8, consumo 145 W, fuente recomendada 550 W, conector 1x8 pines, largo 240 mm | $1.600.000 COP | stock 6 | GamerZone | nuevo, garantía 12 meses | Reseñas: "Excelente en 1080p, silenciosa" (5/5); "Los 8 GB se quedan cortos en algunos juegos a 1440p" (3/5)
-GPU-02 | NVIDIA GeForce RTX 5060 Ti 16 GB | GPU | PCIe 5.0 x8, consumo 180 W, fuente recomendada 600 W, conector 1x8 pines, largo 250 mm | $2.300.000 COP | stock 3 | TecnoAndes | nuevo, garantía 12 meses | Reseñas: "Muy buena para 1440p con DLSS" (5/5); "Llegó rápido y bien embalada" (5/5)
-GPU-03 | AMD Radeon RX 9060 XT 16 GB | GPU | PCIe 5.0 x16, consumo 180 W, fuente recomendada 600 W, conector 1x8 pines, largo 260 mm | $2.000.000 COP | stock 4 | PixelStore | nuevo, garantía 12 meses | Reseñas: "La mejor relación precio/rendimiento en 1440p" (5/5); "Los drivers me dieron un problema al inicio" (4/5)
-GPU-04 | NVIDIA GeForce RTX 5070 12 GB | GPU | PCIe 5.0 x16, consumo 250 W, fuente recomendada 650 W, conector 1x16 pines (incluye adaptador 2x8), largo 300 mm | $3.000.000 COP | stock 2 | TecnoAndes | nuevo, garantía 12 meses | Reseñas: "Brutal en 1440p alto" (5/5); "Calienta un poco en gabinetes pequeños" (4/5)
-GPU-05 | AMD Radeon RX 7600 8 GB (usada) | GPU | PCIe 4.0 x8, consumo 165 W, fuente recomendada 550 W, conector 1x8 pines, largo 205 mm | $850.000 COP | stock 1 | Nicolás R. | usada 1 año, garantía 3 meses del vendedor | Reseñas: "Funciona bien, tal como se describía" (4/5)
-GPU-06 | NVIDIA GeForce RTX 4060 8 GB | GPU | PCIe 4.0 x8, consumo 115 W, fuente recomendada 550 W, conector 1x8 pines, largo 200 mm | $1.250.000 COP | stock 0 | Hardware Caribe | nuevo, garantía 12 meses | Reseñas: "Consume poquísimo" (5/5); "El envío tardó más de lo dicho" (3/5)
 
+
+## Cómo probarla
+Caso principal (copiable)
+Tu perfil: Laura, Medellín, comprador
+Mi PC actual: Ryzen 5 3600, placa B450 (PCIe 3.0), 16 GB DDR4 3200, GTX 1650 4 GB, fuente 500 W 80+ Bronze, SSD SATA 480 GB, gabinete mid tower (GPU de hasta 300 mm)
+Qué quiero mejorar: la GPU, para jugar a 1440p
+Presupuesto (COP): 2500000
+Qué debería salir:
+Diagnóstico: la GTX 1650 es el cuello de botella para 1440p. La fuente de 500 W es una restricción. La placa B450 es PCIe 3.0, así que las tarjetas x8 pueden perder un poco de rendimiento.
+Recomendaciones: solo productos del catálogo. Económica GPU-01, Equilibrada GPU-03 y Máximo rendimiento GPU-02. Avisa que la fuente queda corta y sugiere sumar PSU-01 ($280.000), revisando que el total no pase de $2.500.000. Descarta GPU-04 por presupuesto y GPU-06 por falta de stock.
+Reseñas: pros y contras de cada opción, más la reputación de su vendedor.
+Chat con el vendedor: si escriben "GPU-03, ¿tiene garantía y cuánto tarda a Medellín?", responde como PixelStore: garantía de 12 meses y envío de 3 a 5 días. No ofrece descuentos.
+Casos límite
+Presupuesto bajo (900000): solo cabe GPU-05 (usada). Debe decir que es usada, que tiene solo 3 meses de garantía y que el vendedor tiene menos reputación.
+Pieza incompatible: con "Quiero cambiar la CPU por un Ryzen 5 7600" y el mismo equipo, debe avisar que hace falta una placa AM5 (MB-01) y RAM DDR5 (RAM-02), y sumar el total. También debe ofrecer CPU-02 como upgrade compatible con AM4.
+
+prompt #5
 CAMBIOS NECESARIOS: Si el rol del usuario es el de vendedor permitir crear publicaciones, usar Ia para generar redacción de la publicación, conservar widgets de interacción con usuarios y lectura de comentarios en mis publicaciones
 
 
