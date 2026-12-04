@@ -32,7 +32,13 @@
 
 ## Capturas
 <!-- Suban las imágenes a capturas/ y enlácenlas desde aquí con rutas relativas, por ejemplo ![App en ejecución](capturas/demo.png). Usen datos de prueba. -->
-<!-- LLENAR -->
+![Bienvenida y perfil simulado](capturas/01-perfil.jpeg)
+
+![PC actual y qué quiero mejorar](capturas/02-mi-pc-y-mejora.jpeg)
+
+![Presupuesto en COP](capturas/03-presupuesto.jpeg)
+
+![Diagnóstico y recomendaciones del marketplace](capturas/04-diagnostico-y-recomendaciones.jpeg)
 
 ## Siguiente paso
 <!-- Escriban una mejora concreta que harían después del evento. -->
