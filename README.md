@@ -269,6 +269,9 @@ Si el cliente responde datos que faltaban (Hz del monitor, juegos, conectores de
 GPU del catálogo con conectores (reemplacen las líneas GPU-01 a GPU-06)
 GPU-01 | NVIDIA GeForce RTX 5060 8 GB | GPU | PCIe 5.0 x8, consumo 145 W, fuente recomendada 550 W, conector 1x8 pines, largo 240 mm | $1.600.000 COP | stock 6 | GamerZone | nuevo, garantía 12 meses | Reseñas: "Excelente en 1080p, silenciosa" (5/5); "Los 8 GB se quedan cortos en algunos juegos a 1440p" (3/5)
 
+prompt #5
+CAMBIOS NECESARIOS: Si el rol del usuario es el de vendedor permitir crear publicaciones, usar Ia para generar redacción de la publicación, conservar widgets de interacción con usuarios y lectura de comentarios en mis publicaciones
+
 
 ## Cómo probarla
 Caso principal (copiable)
@@ -284,9 +287,6 @@ Chat con el vendedor: si escriben "GPU-03, ¿tiene garantía y cuánto tarda a M
 Casos límite
 Presupuesto bajo (900000): solo cabe GPU-05 (usada). Debe decir que es usada, que tiene solo 3 meses de garantía y que el vendedor tiene menos reputación.
 Pieza incompatible: con "Quiero cambiar la CPU por un Ryzen 5 7600" y el mismo equipo, debe avisar que hace falta una placa AM5 (MB-01) y RAM DDR5 (RAM-02), y sumar el total. También debe ofrecer CPU-02 como upgrade compatible con AM4.
-
-prompt #5
-CAMBIOS NECESARIOS: Si el rol del usuario es el de vendedor permitir crear publicaciones, usar Ia para generar redacción de la publicación, conservar widgets de interacción con usuarios y lectura de comentarios en mis publicaciones
 
 
 ## Capturas
